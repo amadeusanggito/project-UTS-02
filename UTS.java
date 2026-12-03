@@ -7,6 +7,9 @@ public class UTS {
         int pinBenar = 2314;
         int percobaan = 0;
         boolean login = false;
+        String[] riwayat = new String[100];
+        int jumlahTransaksi = 0;
+        
 
         System.out.println("================================");
         System.out.println("       (ATM SIMULATION)");
@@ -43,8 +46,21 @@ public class UTS {
                     cekSaldo(saldo);
                     break;
                 case 2:
-                    SetorTunai(saldo, input);
+                    jumlahTransaksi = SetorTunai(saldo, input, riwayat, jumlahTransaksi);
                     break;
+                case 3:
+                    jumlahTransaksi = TarikTunai(saldo, input, riwayat, jumlahTransaksi);
+                    break;
+                case 4:
+                    riwayatTransaksi(riwayat, jumlahTransaksi);
+                    break;
+                case 5:
+                    tampilanKeluar();
+                    break;
+                default:
+                    System.out.println("Pilihan tidak valid!");
+                    break;
+
             }
         } while (pilihan != 5);
 
@@ -68,21 +84,56 @@ public class UTS {
         System.out.println("Saldo Anda: Rp" + saldo[0]);
     }
 
-    static void SetorTunai(int [] saldo, Scanner input) {
+    static int SetorTunai(int[] saldo, Scanner input, String[] riwayat, int jumlahTransaksi) {
         System.out.println("Masukkan jumlah setor tunai: ");
         int jumlah = input.nextInt();
-        saldo[0] += jumlah;
-        if (jumlah > 100000) {
-            System.out.println("Setor tunai berhasil\n Saldo Anda sekarang: Rp" + saldo[0]);
-        } else{
+
+        if (jumlah >= 100000) {
+            saldo[0] += jumlah;
+            riwayat[jumlahTransaksi] = "Setor Tunai: +Rp" + jumlah;
+            jumlahTransaksi++;
+            System.out.println("Setor tunai berhasil\nSaldo Anda sekarang: Rp" + saldo[0]);
+        } else {
             System.out.println("Minimal setor tunai adalah Rp100.000");
         }
+        return jumlahTransaksi;
+    }
 
+    static int TarikTunai(int[] saldo, Scanner input, String[] riwayat, int jumlahTransaksi) {
+        System.out.println("Masukkan jumlah tunai yang ingin ditarik: ");
+        int jumlah = input.nextInt();
 
+        if (jumlah <= saldo[0]) {
+            saldo[0] -= jumlah;
+            riwayat[jumlahTransaksi] = "Tarik Tunai: -Rp" + jumlah;
+            jumlahTransaksi++;
+            System.out.println("Tarik tunai berhasil");
+            System.out.println("Saldo Anda sekarang: Rp" + saldo[0]);
+        } else {
+            System.out.println("Saldo anda tidak cukup");
+        }
+        return jumlahTransaksi;
+    }
+
+    static void riwayatTransaksi(String[] riwayat, int jumlahTransaksi) {
+        System.out.println("================================");
+        System.out.println("       RIWAYAT TRANSAKSI");
+        System.out.println("================================");
+
+        if (jumlahTransaksi == 0) {
+            System.out.println("Belum ada transaksi.");
+        } else {
+            System.out.println("Total transaksi: " + jumlahTransaksi);
+            for (int i = 0; i < jumlahTransaksi; i++) {
+                System.out.println((i + 1) + ". " + riwayat[i]);
+            }
+        }
+    }
+
+    static void tampilanKeluar() {
+        System.out.println("================================");
+        System.out.println(" Terima kasih telah menggunakan");
+        System.out.println("          layanan ATM");
+        System.out.println("================================");
     }
 }
-
-
-
-
-
